@@ -59,3 +59,7 @@ La página Historia usa la composición artesanal aprobada: título y relato a l
 ### Portada
 
 El inicio usa el fondo crema ilustrado con hojas, ondas y costura punteada como base de la portada, junto con la fotografía del taller en el lado derecho. En pantallas pequeñas el texto y las acciones aparecen antes de la fotografía. Los recursos se guardan en `src/frontend/assets/home-hero-*` y `home-atelier-photo.png`.
+
+### Bloque de oferta e historia en Inicio
+
+Las tarjetas de catálogo, confección y arreglos comparten el fondo crema ilustrado, con iconos específicos para cada tema. Debajo, la fotografía del taller y el resumen de la historia forman una segunda fila dentro de la misma composición. En celular las tarjetas y el bloque de historia se apilan. Sus recursos están en `src/frontend/assets/home-feature-*`, `home-icon-*` y `home-story-workshop.png`.
