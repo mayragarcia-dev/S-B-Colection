@@ -51,3 +51,7 @@ La versión de revisión usa referencias a color marcadas como ilustrativas. La 
 ## Pie de página compartido
 
 Todas las páginas públicas usan el mismo pie de página ilustrado: marca y descripción, navegación en columnas, redes sociales con iconos artesanales y franja inferior con copyright, hilo decorativo, corazón y firma. El fondo es oliva sólido para separar con claridad esta zona del contenido de cada página. En pantallas pequeñas las columnas se reorganizan y la franja decorativa se apila para conservar legibilidad. Instagram y TikTok solo se convierten en enlaces cuando sus direcciones oficiales están configuradas.
+
+### Página Historia
+
+La página Historia usa la composición artesanal aprobada: título y relato a la izquierda, maniquí y máquina de coser a la derecha, con hilo punteado y ondas oliva al pie. En tablet y celular el texto y la ilustración se apilan sobre el fondo marfil ilustrado. Las imágenes de composición están en `src/frontend/assets/history-story-*`.

@@ -465,6 +465,151 @@ p {
   max-width: 780px;
 }
 
+.history-story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(780px, 52vw, 940px);
+  padding: clamp(54px, 5vw, 78px) max(5%, calc((100% - 1500px) / 2)) 190px;
+  color: var(--color-graphite);
+  background-color: var(--color-ivory);
+  background-image: url("/assets/history-story-background.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.history-story-layout {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(1500px, 100%);
+  margin-inline: auto;
+}
+
+.history-story-copy {
+  width: min(50.5%, 760px);
+}
+
+.history-eyebrow {
+  margin: 0 0 12px;
+  color: var(--color-olive);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.history-story h1 {
+  margin: 0;
+  color: var(--color-olive);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 3.5vw, 3.9rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.history-divider {
+  display: block;
+  width: min(100%, 500px);
+  height: 44px;
+  margin: 16px 0 23px;
+  overflow: visible;
+}
+
+.history-divider path {
+  fill: none;
+  stroke: #899071;
+  stroke-width: 2;
+}
+
+.history-divider .history-divider-heart {
+  stroke: var(--color-olive);
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.history-story-text {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.history-story-text p {
+  margin: 0;
+}
+
+.history-story-visual {
+  display: none;
+}
+
+.history-story-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.history-story-visual figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .history-story {
+    min-height: 0;
+    padding: 48px 5% 170px;
+    background-image: url("/assets/history-story-background-mobile.png");
+    background-position: center bottom;
+    background-size: 100% auto;
+  }
+
+  .history-story-copy {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .history-story-visual {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: min(80%, 500px);
+    margin: 28px auto 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .history-story {
+    min-height: 0;
+    padding: 46px 6% 170px;
+  }
+
+  .history-story-copy {
+    width: 100%;
+  }
+
+  .history-story h1 {
+    font-size: clamp(2.35rem, 10vw, 3.3rem);
+  }
+
+  .history-story-text {
+    gap: 16px;
+    font-size: 1rem;
+  }
+
+  .history-story-visual {
+    width: min(90%, 440px);
+    margin-top: 22px;
+  }
+}
+
 .contact {
   background: var(--color-olive);
   color: var(--color-ivory);
