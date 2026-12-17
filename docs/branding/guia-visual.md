@@ -47,3 +47,7 @@ Usar fotos propias del polo de cuello redondo y el buzo deportivo sencillo. Para
 
 La versión de revisión usa referencias a color marcadas como ilustrativas. La portada y los arreglos muestran tonos naturales de taller. El polo ilustrativo se presenta en oliva y el buzo en azul oscuro. Esas imágenes se editaron con ImageGen conservando encuadres y prendas y no anuncian colores disponibles.
 
+
+## Pie de página compartido
+
+Todas las páginas públicas usan el mismo pie de página ilustrado: marca y descripción, navegación en columnas, redes sociales con iconos artesanales y franja inferior con copyright, hilo decorativo, corazón y firma. El fondo es oliva sólido para separar con claridad esta zona del contenido de cada página. En pantallas pequeñas las columnas se reorganizan y la franja decorativa se apila para conservar legibilidad. Instagram y TikTok solo se convierten en enlaces cuando sus direcciones oficiales están configuradas.
