@@ -41,7 +41,7 @@ Para detener el servidor, usa `Ctrl+C` en la terminal donde está ejecutándose.
 
 ## Contacto y canales
 
-La página Contacto usa el fondo ilustrado `contact-background-edges.png`, las ilustraciones de los pasos `contact-illustrations.png` y la hoja de iconos `contact-icons.png`. Los seis pasos se distribuyen en dos filas de tres en pantallas amplias, pasan a dos columnas en celular y a una columna en pantallas muy estrechas.
+La página Contacto usa el fondo ilustrado `contact-background-edges.png` y las ilustraciones de proceso `contact-illustrations.png`. En pantallas amplias muestra los seis pasos en una fila; en pantallas medianas pasan a dos filas de tres, en celular a dos columnas y en pantallas muy estrechas a una columna. Los iconos de `contact-icons.png` se reservan para las redes y el pie de página.
 
 El número de WhatsApp y las direcciones oficiales de Instagram y TikTok se leen desde la configuración del catálogo. Sin un número válido, la página indica que WhatsApp estará disponible próximamente y permite consultar el borrador local. Los enlaces a redes se muestran cuando existe una URL válida.
 
