@@ -1407,7 +1407,11 @@ body {
 }
 
 .contact-footer .footer-column[aria-label="Explora el sitio"] h2::before { background-position: 3% 0; }
-.contact-footer .footer-column[aria-label="Información"] h2::before { background-position: 82% 0; }
+.contact-footer .footer-column[aria-label="Información"] h2::before {
+  background-image: url("/assets/contact-info-icon.png");
+  background-position: center;
+  background-size: contain;
+}
 .contact-footer .footer-column:not(nav) h2::before { background-position: 100% 0; }
 
 .contact-footer .footer-column ul {
