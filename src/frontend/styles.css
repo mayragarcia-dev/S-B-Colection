@@ -1739,3 +1739,169 @@ body {
     margin-inline: 7px;
   }
 }
+
+/* Homepage hero styled with the supplied atelier background and photo */
+.home-hero {
+  position: relative;
+  display: block;
+  min-height: clamp(620px, 49vw, 820px);
+  border-radius: 0;
+  background-color: var(--color-ivory);
+  background-image: url("/assets/home-hero-background.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.home-hero .hero-text {
+  position: relative;
+  z-index: 2;
+  width: min(50%, 760px);
+  padding: clamp(74px, 7vw, 112px) 0;
+  margin-left: max(5%, calc((100% - 1500px) / 2));
+}
+
+.home-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--color-olive);
+  font-size: clamp(48px, 5.2vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+.home-hero .hero-text > p {
+  max-width: 660px;
+  margin-top: 22px;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.42;
+}
+
+.home-hero .actions {
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.home-hero .action {
+  min-height: 62px;
+  padding-inline: clamp(20px, 2vw, 34px);
+  border-radius: 28px;
+  font-size: 1.08rem;
+}
+
+.home-hero .hero-whatsapp {
+  gap: 10px;
+  border-color: var(--color-olive);
+  background: rgb(247 243 236 / 90%);
+  color: var(--color-graphite);
+}
+
+.home-hero .hero-whatsapp svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.home-hero .hero-whatsapp svg path + path {
+  fill: currentColor;
+  stroke-width: .7;
+}
+
+.home-hero .home-hero-photo {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 55px 47%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-hero .home-hero-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-ivory) 0%, rgb(247 243 236 / 0%) 17%);
+  content: "";
+  pointer-events: none;
+}
+
+.home-hero .home-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    min-height: 0;
+    padding-top: 0;
+    background-image: url("/assets/home-hero-background.png"), url("/assets/home-hero-background.png");
+    background-position: center bottom, center top;
+    background-size: 100% auto, 100% auto;
+  }
+
+  .home-hero .hero-text {
+    width: min(88%, 700px);
+    padding: 94px 0 30px;
+    margin-inline: auto;
+  }
+
+  .home-hero h1 {
+    max-width: 620px;
+    font-size: clamp(42px, 8vw, 66px);
+  }
+
+  .home-hero .home-hero-photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(310px, 68vw, 510px);
+    margin-top: 0;
+  }
+
+  .home-hero .home-hero-photo::after {
+    background: linear-gradient(180deg, var(--color-ivory) 0%, rgb(247 243 236 / 0%) 14%);
+  }
+
+  .home-hero .home-hero-photo img {
+    object-position: center center;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-hero .hero-text {
+    width: 88%;
+    padding-top: 82px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .home-hero .hero-text > p {
+    margin-top: 16px;
+    font-size: 1rem;
+  }
+
+  .home-hero .actions {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .home-hero .action {
+    min-height: 52px;
+    padding-inline: 17px;
+    font-size: .95rem;
+  }
+
+  .home-hero .home-hero-photo {
+    height: 270px;
+  }
+}

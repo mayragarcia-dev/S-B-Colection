@@ -55,3 +55,7 @@ Todas las páginas públicas usan el mismo pie de página ilustrado: marca y des
 ### Página Historia
 
 La página Historia usa la composición artesanal aprobada: título y relato a la izquierda, maniquí y máquina de coser a la derecha, con hilo punteado y ondas oliva al pie. En tablet y celular el texto y la ilustración se apilan sobre el fondo marfil ilustrado. Las imágenes de composición están en `src/frontend/assets/history-story-*`.
+
+### Portada
+
+El inicio usa el fondo crema ilustrado con hojas, ondas y costura punteada como base de la portada, junto con la fotografía del taller en el lado derecho. En pantallas pequeñas el texto y las acciones aparecen antes de la fotografía. Los recursos se guardan en `src/frontend/assets/home-hero-*` y `home-atelier-photo.png`.
