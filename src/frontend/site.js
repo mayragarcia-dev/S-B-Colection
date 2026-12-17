@@ -67,8 +67,10 @@ async function renderSocialLinks() {
     for (const item of document.querySelectorAll(`[data-social="${platform}"]`)) {
       if (!href) continue;
       const link = textElement("a", "");
-      const icon = textElement("span", "", `social-icon icon-${platform}`);
-      icon.setAttribute("aria-hidden", "true");
+      const icon = document.createElement("img");
+      icon.className = "social-icon";
+      icon.src = `/assets/contact-icon-${platform}.png`;
+      icon.alt = "";
       const linkLabel = textElement("span", label, "social-link-label");
       link.append(icon, linkLabel);
       link.href = href;
