@@ -1454,7 +1454,8 @@ body {
 
 .contact-footer .footer-bottom {
   align-items: center;
-  min-height: 52px;
+  min-height: 60px;
+  gap: 12px 18px;
   padding-top: 10px;
   border-top: 1px solid rgb(247 243 236 / 75%);
 }
@@ -1477,6 +1478,38 @@ body {
 
 .contact-footer .footer-thread .footer-thread-heart {
   stroke-dasharray: none;
+}
+
+.contact-footer .footer-signature {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ivory);
+  font-family: var(--display);
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.contact-footer .footer-signature::before,
+.contact-footer .footer-signature::after {
+  width: clamp(16px, 3vw, 54px);
+  margin-inline: clamp(6px, 1vw, 14px);
+  border-top: 1px solid var(--color-sand);
+  content: "";
+}
+
+@media (max-width: 900px) {
+  .contact-footer .footer-bottom {
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .contact-footer .footer-thread {
+    width: min(300px, 90vw);
+    flex-basis: auto;
+  }
 }
 
 @media (max-width: 1050px) {
@@ -1545,5 +1578,15 @@ body {
   .contact-footer .footer-thread {
     width: min(300px, 90vw);
     flex-basis: auto;
+  }
+
+  .contact-footer .footer-signature {
+    font-size: 1.15rem;
+  }
+
+  .contact-footer .footer-signature::before,
+  .contact-footer .footer-signature::after {
+    width: 20px;
+    margin-inline: 7px;
   }
 }
