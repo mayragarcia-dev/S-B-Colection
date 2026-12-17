@@ -69,7 +69,8 @@ async function renderSocialLinks() {
       const link = textElement("a", "");
       const icon = textElement("span", "", `social-icon icon-${platform}`);
       icon.setAttribute("aria-hidden", "true");
-      link.append(icon, document.createTextNode(label));
+      const linkLabel = textElement("span", label, "social-link-label");
+      link.append(icon, linkLabel);
       link.href = href;
       if (item.closest(".contact-social")) {
         link.target = "_blank";
