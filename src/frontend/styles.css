@@ -1333,11 +1333,7 @@ body {
 .contact-footer {
   padding: 30px 4% 18px;
   color: var(--color-ivory);
-  background-color: #39442f;
-  background-image: url("/assets/contact-background-edges.png");
-  background-position: center bottom;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
+  background: var(--color-olive);
 }
 
 .contact-footer .footer-grid,
@@ -1478,6 +1474,14 @@ body {
 
 .contact-footer .footer-thread .footer-thread-heart {
   stroke-dasharray: none;
+}
+
+.contact-footer .footer-spool {
+  display: block;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  object-fit: contain;
 }
 
 .contact-footer .footer-signature {
