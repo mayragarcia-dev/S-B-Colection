@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editor de catálogo | S&amp;B Colection</title>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/management-theme.css">
+  <link rel="stylesheet" href="/editor.css">
+  <script type="module" src="/editor.js"></script>
+</head>
+<body class="catalog-editor-page management-theme management-shell">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="catalog-editor-sidebar management-rail">
+    <a class="management-brand" href="/" aria-label="S&amp;B Colection, inicio"><img class="logo" src="/assets/logo.jpg" alt="S&amp;B Colection"></a>
+    <nav id="management-nav" class="management-nav" aria-label="Navegación de gestión" hidden></nav>
+    <nav class="editor-section-nav" aria-label="Secciones de Catálogo" hidden>
+      <a href="#modelos" data-editor-section aria-current="location"><span class="management-icon icon-models" aria-hidden="true"></span>Modelos</a>
+      <a href="#ajustes" data-editor-section><span class="management-icon icon-settings" aria-hidden="true"></span>Ajustes de contacto</a>
+    </nav>
+    <button id="logout" type="button" class="action inverse management-logout editor-logout" hidden><span class="management-icon icon-exit" aria-hidden="true"></span>Cerrar sesión</button>
+    <img class="catalog-editor-thread" src="/assets/editor-hilo.webp" alt="" decoding="async">
+  </header>
+  <div class="management-workspace">
+    <div class="management-topbar catalog-editor-topbar">
+      <p>Diseño y estilo en cada detalle</p>
+      <nav class="editor-site-nav" aria-label="Enlaces del editor">
+        <a href="/admin#dashboard">Administración</a>
+        <a href="/catalogo">Ver catálogo</a>
+      </nav>
+    </div>
+    <main id="contenido" class="site-section editor catalog-editor" tabindex="-1">
+      <h1 class="catalog-editor-session-title">Editor de catálogo</h1>
+      <p id="editor-status" class="editor-status" role="status">Comprobando la sesión…</p>
+      <noscript><p>Activa JavaScript para editar el catálogo.</p></noscript>
+      <button id="retry-session" type="button" class="action light" hidden>Volver a comprobar</button>
+
+      <form id="login-form" class="editor-panel login-panel" hidden>
+        <h2>Iniciar sesión</h2>
+        <div class="field">
+          <label for="editor-username">Usuario</label>
+          <input id="editor-username" name="username" autocomplete="username" maxlength="32" value="administradora" required>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña del editor</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+        </div>
+        <button class="action" type="submit">Entrar</button>
+      </form>
+
+      <form id="editor-form" novalidate hidden>
+        <fieldset id="editor-fields" class="editor-fields">
+          <div class="catalog-editor-hero">
+            <img class="catalog-editor-mannequin" src="/assets/editor-maniqui.webp" alt="" decoding="async">
+            <div>
+              <h1>Editor de catálogo</h1>
+              <p>Completa los datos que ya estén confirmados.</p>
+            </div>
+            <button id="add-product" class="action" type="button"><span aria-hidden="true">+</span> Agregar modelo</button>
+          </div>
+          <section id="modelos" class="editor-models" aria-labelledby="editor-models-title">
+            <h2 id="editor-models-title"><span class="management-icon icon-models" aria-hidden="true"></span>Modelos</h2>
+            <p id="empty-models" hidden>Todavía no hay modelos en el catálogo.</p>
+            <div id="product-fields"></div>
+          </section>
+
+          <details id="ajustes" class="editor-panel catalog-settings" open>
+            <summary><span class="management-icon icon-settings" aria-hidden="true"></span>Ajustes de contacto</summary>
+            <div class="catalog-settings-fields">
+              <section aria-labelledby="whatsapp-heading">
+                <h3 id="whatsapp-heading"><span class="management-icon icon-whatsapp" aria-hidden="true"></span>Atención por WhatsApp</h3>
+                <div class="field">
+                  <label for="whatsapp">Número con código de país</label>
+                  <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" aria-describedby="whatsapp-help">
+                  <small id="whatsapp-help">Déjalo vacío si el número todavía está pendiente.</small>
+                </div>
+              </section>
+
+              <section aria-labelledby="redes-heading">
+                <h3 id="redes-heading"><span class="management-icon icon-social" aria-hidden="true"></span>Redes sociales</h3>
+                <p id="redes-help">Introduce las URL HTTPS de los perfiles oficiales. Deja vacío el campo si el perfil aún está pendiente.</p>
+                <div class="editor-social">
+                  <label class="field" for="instagram">URL de Instagram
+                    <input id="instagram" name="instagram" type="url" maxlength="256" aria-describedby="redes-help" spellcheck="false">
+                  </label>
+                  <label class="field" for="tiktok">URL de TikTok
+                    <input id="tiktok" name="tiktok" type="url" maxlength="256" aria-describedby="redes-help" spellcheck="false">
+                  </label>
+                </div>
+              </section>
+            </div>
+          </details>
+
+          <div class="actions catalog-editor-actions">
+            <button id="preview-catalog" class="action light" type="button"><span class="management-icon icon-view" aria-hidden="true"></span>Previsualizar catálogo</button>
+            <button id="save-catalog" class="action" type="submit"><span class="management-icon icon-save" aria-hidden="true"></span>Guardar catálogo</button>
+          </div>
+          <p id="save-status" role="status"></p>
+        </fieldset>
+      </form>
+      <dialog id="catalog-preview" class="catalog-preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Vista previa del catálogo</h2>
+        <p>Los cambios se aplican al guardar.</p>
+        <div id="preview-products" class="grid"></div>
+        <form method="dialog" class="actions"><button class="action" type="submit">Volver al editor</button></form>
+      </dialog>
+    </main>
+  </div>
+  <template id="model-card-template">
+    <article class="model-card">
+      <div class="model-thumb"></div>
+      <div class="model-card-details">
+        <h3 class="model-title"></h3>
+        <p class="model-summary"></p>
+        <div class="model-actions">
+          <button class="action model-edit" type="button"><span class="management-icon icon-edit" aria-hidden="true"></span>Editar</button>
+          <button class="action light model-view" type="button"><span class="management-icon icon-view" aria-hidden="true"></span>Visualizar</button>
+          <button class="action danger model-delete" type="button"><span class="management-icon icon-delete" aria-hidden="true"></span>Eliminar</button>
+        </div>
+      </div>
+      <div class="model-form-slot"></div>
+    </article>
+  </template>
+  <template id="product-template">
+    <fieldset class="product-editor editor-panel">
+      <legend></legend>
+      <div class="product-editor-layout">
+        <div class="editor-inputs">
+          <label class="field field-wide">Nombre <input data-field="name" required></label>
+          <label class="field field-wide">Descripción <textarea data-field="description" rows="2"></textarea></label>
+          <label class="field">Precio en soles <input data-field="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label class="field">Tallas <input data-field="sizes"></label>
+          <label class="field">Colores <input data-field="colors"></label>
+          <label class="field">Tipo de tela <input data-field="fabric"></label>
+        </div>
+        <div class="editor-photo">
+          <div class="editor-photo-display"></div>
+          <label class="field photo-field">Foto del modelo
+            <input class="photo-input" type="file" accept="image/jpeg,image/png,image/webp">
+            <small>JPEG, PNG o WebP, hasta 3 MiB.</small>
+          </label>
+          <p class="photo-status" role="status"></p>
+          <label class="check-field"><input data-field="illustrative" type="checkbox"> Imagen ilustrativa</label>
+          <button class="action light remove-photo" type="button">Quitar foto</button>
+        </div>
+      </div>
+      <button class="action light model-done" type="button">Listo</button>
+    </fieldset>
+  </template>
+</body>
+</html>

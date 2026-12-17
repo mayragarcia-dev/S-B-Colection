@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel administrativo | S&amp;B Colection</title>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/management-theme.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body class="management-theme management-shell">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="management-rail">
+    <a class="management-brand" href="/" aria-label="S&amp;B Colection, inicio"><img class="logo" src="/assets/logo.jpg" alt="S&amp;B Colection"></a>
+    <nav id="management-nav" class="management-nav admin-nav" aria-label="Navegación de gestión" hidden></nav>
+    <div class="admin-account" id="admin-account" hidden>
+      <span id="admin-user"></span>
+      <button class="action inverse management-logout" id="admin-logout" type="button"><span class="management-icon icon-exit" aria-hidden="true"></span>Cerrar sesión</button>
+    </div>
+  </header>
+  <div class="management-workspace">
+    <div class="management-topbar">
+      <a href="/catalogo">Ver catálogo</a>
+    </div>
+  <main id="contenido" class="site-section admin editor" tabindex="-1">
+    <h1>Panel administrativo</h1>
+    <p id="admin-status" class="editor-status" role="status">Comprobando la sesión…</p>
+    <noscript><p>Activa JavaScript para usar el panel administrativo.</p></noscript>
+    <button id="admin-retry" class="action light" type="button" hidden>Volver a intentar</button>
+
+    <form id="admin-login" class="editor-panel login-panel" hidden>
+      <h2>Iniciar sesión</h2>
+      <div class="field">
+        <label for="admin-username">Usuario</label>
+        <input id="admin-username" name="username" autocomplete="username" maxlength="32" value="administradora" required>
+      </div>
+      <div class="field">
+        <label for="admin-password">Contraseña</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+      </div>
+      <button class="action" type="submit">Entrar</button>
+    </form>
+
+    <div id="admin-workspace" class="admin-layout" hidden>
+      <div class="admin-content">
+        <section id="dashboard" class="admin-section" data-view aria-labelledby="dashboard-title">
+          <h2 id="dashboard-title" tabindex="-1">Dashboard</h2>
+          <dl class="admin-metrics" id="dashboard-metrics"></dl>
+          <div class="admin-block">
+            <h3>Próximas entregas</h3>
+            <p id="upcoming-empty">Todavía no hay próximas entregas con fecha asignada.</p>
+            <ul id="upcoming-list" class="admin-list"></ul>
+          </div>
+        </section>
+
+        <section id="pedidos" class="admin-section" data-view aria-labelledby="orders-title" hidden>
+          <div class="editor-heading">
+            <h2 id="orders-title" tabindex="-1">Pedidos</h2>
+            <button id="new-order" class="action" type="button">Registrar pedido</button>
+          </div>
+          <p id="orders-empty">Todavía no hay pedidos registrados.</p>
+          <ul id="orders-list" class="admin-list"></ul>
+        </section>
+
+        <section id="pagos" class="admin-section" data-view aria-labelledby="payments-title" hidden>
+          <div class="editor-heading">
+            <h2 id="payments-title" tabindex="-1">Pagos</h2>
+            <button id="new-payment" class="action" type="button">Registrar pago</button>
+          </div>
+          <p>Registra aquí los pagos recibidos por los pedidos.</p>
+          <p id="payments-need-order" hidden>Registra primero un pedido para asociarle un pago.</p>
+          <p id="payments-empty">Todavía no hay pagos registrados.</p>
+          <ul id="payments-list" class="admin-list"></ul>
+        </section>
+
+        <section id="usuarios" class="admin-section" data-view data-admin-only aria-labelledby="users-title" hidden>
+          <div class="editor-heading">
+            <h2 id="users-title" tabindex="-1">Usuarios</h2>
+            <button id="new-user" class="action" type="button">Agregar usuario</button>
+          </div>
+          <p id="users-empty">Todavía no hay usuarios registrados.</p>
+          <ul id="users-list" class="admin-list"></ul>
+        </section>
+
+        <section id="auditoria" class="admin-section" data-view data-admin-only aria-labelledby="audit-title" hidden>
+          <h2 id="audit-title" tabindex="-1">Auditoría</h2>
+          <p id="audit-empty">Todavía no hay eventos registrados.</p>
+          <ul id="audit-list" class="admin-list"></ul>
+        </section>
+
+        <section id="ajustes" class="admin-section" data-view data-admin-only aria-labelledby="settings-title" hidden>
+          <h2 id="settings-title" tabindex="-1">Ajustes</h2>
+          <p>Actualiza los canales de contacto que aparecen en la web.</p>
+          <form id="settings-form">
+            <fieldset id="settings-fields" class="admin-form-fields settings-fields" disabled>
+              <div class="settings-channel field-wide">
+                <div class="settings-channel-heading">
+                  <h3><span class="management-icon icon-whatsapp" aria-hidden="true"></span>WhatsApp</h3>
+                  <span id="settings-whatsapp-state" class="settings-channel-state">Comprobando</span>
+                </div>
+                <label class="field" for="settings-whatsapp">Número con código de país
+                  <input id="settings-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="40" aria-describedby="settings-whatsapp-help">
+                  <small id="settings-whatsapp-help">Incluye entre 8 y 15 dígitos. Déjalo vacío si el número está pendiente.</small>
+                </label>
+              </div>
+              <div class="settings-channel">
+                <div class="settings-channel-heading">
+                  <h3><span class="management-icon icon-social" aria-hidden="true"></span>Instagram</h3>
+                  <span id="settings-instagram-state" class="settings-channel-state">Comprobando</span>
+                </div>
+                <label class="field" for="settings-instagram">URL del perfil oficial de Instagram
+                  <input id="settings-instagram" name="instagram" type="url" maxlength="256" spellcheck="false" aria-describedby="settings-instagram-help">
+                  <small id="settings-instagram-help">Usa un enlace HTTPS directo al perfil.</small>
+                </label>
+              </div>
+              <div class="settings-channel">
+                <div class="settings-channel-heading">
+                  <h3><span class="management-icon icon-social" aria-hidden="true"></span>TikTok</h3>
+                  <span id="settings-tiktok-state" class="settings-channel-state">Comprobando</span>
+                </div>
+                <label class="field" for="settings-tiktok">URL del perfil oficial de TikTok
+                  <input id="settings-tiktok" name="tiktok" type="url" maxlength="256" spellcheck="false" aria-describedby="settings-tiktok-help">
+                  <small id="settings-tiktok-help">Usa un enlace HTTPS directo al perfil con @.</small>
+                </label>
+              </div>
+              <div class="actions field-wide">
+                <button id="settings-save" class="action" type="submit"><span class="management-icon icon-save" aria-hidden="true"></span>Guardar ajustes</button>
+              </div>
+            </fieldset>
+            <p id="settings-status" class="editor-status" role="status"></p>
+            <button id="settings-retry" class="action light" type="button" hidden>Volver a cargar los ajustes</button>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="order-dialog" class="admin-dialog" aria-labelledby="order-form-title">
+      <form id="order-form">
+        <h2 id="order-form-title">Registrar pedido</h2>
+        <fieldset class="admin-form-fields">
+          <label class="field field-wide" for="order-customer">Cliente
+            <input id="order-customer" name="customer" maxlength="120" required>
+          </label>
+          <label class="field field-wide" for="order-description">Descripción
+            <textarea id="order-description" name="description" maxlength="1200" rows="3" required></textarea>
+          </label>
+          <label class="field" for="order-status">Estado
+            <select id="order-status" name="status">
+              <option value="pendiente">Pendiente</option>
+              <option value="en_proceso">En proceso</option>
+              <option value="listo">Listo</option>
+              <option value="entregado">Entregado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </label>
+          <label class="field" for="order-date">Fecha de entrega
+            <input id="order-date" type="date" name="dueDate">
+          </label>
+          <label class="field" for="order-total">Total en soles
+            <input id="order-total" name="total" type="number" min="0" step="0.01" inputmode="decimal">
+          </label>
+          <div class="actions field-wide">
+            <button class="action" type="submit">Guardar pedido</button>
+            <button class="action light" data-close type="button">Cancelar</button>
+          </div>
+        </fieldset>
+        <p class="admin-form-status" role="status"></p>
+      </form>
+    </dialog>
+
+    <dialog id="payment-dialog" class="admin-dialog" aria-labelledby="payment-form-title">
+      <form id="payment-form">
+        <h2 id="payment-form-title">Registrar pago</h2>
+        <fieldset class="admin-form-fields">
+          <label class="field field-wide" for="payment-order">Pedido
+            <select id="payment-order" name="orderId" required></select>
+          </label>
+          <label class="field" for="payment-amount">Monto en soles
+            <input id="payment-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+          </label>
+          <label class="field" for="payment-method">Método de pago
+            <input id="payment-method" name="method" maxlength="60" required>
+          </label>
+          <label class="field field-wide" for="payment-reference">Referencia o número de operación
+            <input id="payment-reference" name="reference" maxlength="120">
+          </label>
+          <div class="actions field-wide">
+            <button class="action" type="submit">Guardar pago</button>
+            <button class="action light" data-close type="button">Cancelar</button>
+          </div>
+        </fieldset>
+        <p class="admin-form-status" role="status"></p>
+      </form>
+    </dialog>
+
+    <dialog id="user-dialog" class="admin-dialog" aria-labelledby="user-form-title">
+      <form id="user-form">
+        <h2 id="user-form-title">Agregar usuario</h2>
+        <fieldset class="admin-form-fields">
+          <label class="field" for="user-name">Nombre
+            <input id="user-name" name="name" maxlength="120" required>
+          </label>
+          <label class="field" for="user-username">Usuario
+            <input id="user-username" name="username" autocomplete="off" pattern="[A-Za-z0-9._\-]{3,32}" minlength="3" maxlength="32" required>
+            <small>Usa de 3 a 32 letras sin tildes, números, puntos o guiones.</small>
+          </label>
+          <label class="field" for="user-role">Rol
+            <select id="user-role" name="role">
+              <option value="operador">Operador</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </label>
+          <label class="field" for="user-password">Contraseña
+            <input id="user-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" aria-describedby="user-password-help">
+            <small id="user-password-help">Usa entre 8 y 256 caracteres.</small>
+          </label>
+          <label class="check-field field-wide" for="user-active">
+            <input id="user-active" name="active" type="checkbox" checked> Usuario activo
+          </label>
+          <div class="actions field-wide">
+            <button class="action" type="submit">Guardar usuario</button>
+            <button class="action light" data-close type="button">Cancelar</button>
+          </div>
+        </fieldset>
+        <p class="admin-form-status" role="status"></p>
+      </form>
+    </dialog>
+  </main>
+  </div>
+</body>
+</html>

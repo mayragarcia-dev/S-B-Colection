@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+coverage/
+/data/local/

@@ -1,0 +1,12 @@
+{
+  "name": "sb-colection",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/backend/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

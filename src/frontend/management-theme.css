@@ -1,0 +1,297 @@
+body.management-theme {
+  --management-olive: #4d5b45;
+  --management-ivory: var(--color-ivory);
+  --management-sand: #d8c8b4;
+  --management-graphite: var(--color-graphite);
+  --management-danger: var(--color-wine);
+  --management-surface: var(--color-surface);
+  --management-muted: var(--color-muted);
+  --management-border: var(--management-sand);
+  --management-control-border: color-mix(in srgb, var(--management-graphite), var(--management-sand) 40%);
+  background: var(--management-ivory);
+  color: var(--management-graphite);
+  accent-color: var(--management-olive);
+}
+
+.management-shell {
+  display: grid;
+  grid-template-columns: clamp(195px, 19vw, 300px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.management-rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  height: 100dvh;
+  padding: clamp(18px, 2.2vw, 34px) clamp(14px, 1.6vw, 25px);
+  overflow-y: auto;
+  border-right: 1px solid var(--management-olive);
+  background: var(--management-olive);
+  color: var(--management-ivory);
+}
+
+.management-brand {
+  display: block;
+  align-self: center;
+  width: 100%;
+  padding: clamp(8px, 1vw, 14px);
+  border-radius: 8px;
+  background: var(--management-surface);
+}
+
+.management-brand .logo {
+  width: 100%;
+  max-width: 218px;
+  margin-inline: auto;
+}
+
+.management-nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding-block: 13px;
+  border-block: 1px solid var(--management-border);
+}
+
+.management-nav a, .management-rail .management-logout {
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.management-nav a {
+  border: 1px solid var(--management-border);
+  border-radius: 8px;
+  color: var(--management-ivory);
+}
+
+.management-rail a[aria-current] {
+  background: var(--management-ivory);
+  border-color: transparent;
+  color: var(--management-graphite);
+  text-decoration: none;
+}
+
+.management-rail :focus-visible {
+  outline-color: var(--management-ivory);
+}
+
+.management-rail .management-logout {
+  justify-content: flex-start;
+}
+
+.management-theme .action:not(.light, .danger, .inverse) {
+  --action-background: var(--management-olive);
+  --action-border: var(--management-olive);
+}
+
+.management-theme .action.light {
+  --action-background: var(--management-sand);
+  --action-border: var(--management-control-border);
+}
+
+.management-theme .action.inverse {
+  --action-text: var(--management-olive);
+}
+
+.management-theme :focus-visible {
+  outline-color: var(--management-olive);
+}
+
+.management-theme .management-rail :focus-visible {
+  outline-color: var(--management-ivory);
+}
+
+.management-icon {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.08em;
+  font-family: "Segoe UI Symbol", system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.management-icon::before, .management-icon::after {
+  box-sizing: border-box;
+}
+
+.icon-models::before { content: "▦"; }
+.icon-settings::before { content: "⚙︎"; }
+.icon-exit::before { content: "↪"; }
+.icon-edit::before { content: "✎"; }
+.icon-social::before { content: "⌯"; }
+
+.icon-view::before {
+  content: "";
+  width: .78em;
+  height: .78em;
+  border: 1px solid currentColor;
+  border-radius: 65% 10%;
+  transform: rotate(45deg);
+}
+
+.icon-view::after {
+  content: "";
+  position: absolute;
+  width: .32em;
+  height: .32em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.icon-delete::before {
+  content: "";
+  width: .58em;
+  height: .65em;
+  margin-top: .19em;
+  border: 1px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 .13em .13em;
+}
+
+.icon-delete::after {
+  content: "";
+  position: absolute;
+  top: .18em;
+  width: .78em;
+  border-top: 1px solid currentColor;
+}
+
+.icon-whatsapp {
+  border: 1px solid currentColor;
+  border-radius: 50% 50% 50% 20%;
+}
+
+.icon-whatsapp::before {
+  content: "☎︎";
+  font-size: .68em;
+}
+
+.icon-save {
+  border: 1px solid currentColor;
+  border-radius: .14em;
+}
+
+.icon-save::before, .icon-save::after {
+  content: "";
+  position: absolute;
+  width: 60%;
+  border: 1px solid currentColor;
+}
+
+.icon-save::before {
+  top: 0;
+  height: 30%;
+  border-top: 0;
+}
+
+.icon-save::after {
+  bottom: 0;
+  height: 38%;
+  border-bottom: 0;
+}
+
+.management-rail .management-logout, .management-theme #settings-save {
+  gap: 8px;
+}
+
+.settings-channel-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.management-workspace {
+  --management-gutter: clamp(16px, 3.25vw, 52px);
+  min-width: 0;
+}
+
+.management-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 14px;
+  min-height: 58px;
+  padding: 5px var(--management-gutter);
+  border-bottom: 1px solid var(--management-border);
+  background: #fffcf7;
+  color: var(--management-muted);
+  font-size: 13px;
+}
+
+.management-topbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.management-topbar a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .management-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .management-rail {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    height: auto;
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+
+  .management-brand {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 152px);
+    padding: 8px;
+  }
+
+  .management-nav {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-block: 8px 0;
+    border-bottom: 0;
+  }
+
+  .management-rail > .management-logout {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+  }
+}
+
+body.management-theme .editor-panel {
+  background: var(--management-surface);
+}
+
+body.management-theme .editor .field :is(input, textarea, select) {
+  color: var(--management-graphite);
+  background: var(--management-surface);
+  border-color: var(--management-control-border);
+}
+
+body.management-theme .editor-photo-display {
+  background: var(--management-ivory);
+}
+
+body.management-theme .error-text {
+  color: var(--management-danger);
+}

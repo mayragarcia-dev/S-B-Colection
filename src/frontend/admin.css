@@ -1,0 +1,182 @@
+.admin {
+  --display: "DM Sans", Arial, sans-serif;
+  max-width: 1500px;
+  padding: clamp(20px, 3vw, 42px) var(--management-gutter) 34px;
+}
+
+.admin :is(h1, h2, h3, h4) {
+  font-family: var(--display);
+  line-height: 1.15;
+}
+
+.admin h1 {
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.admin h2 {
+  font-size: clamp(23px, 3vw, 33px);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.admin h3, .admin h4 {
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+.admin-account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.admin-account span {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.admin-layout {
+  margin-top: 22px;
+}
+
+.admin-content, .admin-section {
+  min-width: 0;
+}
+
+.admin-section h2:focus {
+  outline-offset: 3px;
+}
+
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.admin-metrics div, .admin-block, .admin-record {
+  padding: 16px;
+  background: var(--management-surface);
+  border: 1px solid var(--management-border);
+  border-radius: 10px;
+}
+
+.admin-metrics dt, .admin-record dt {
+  color: var(--management-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-metrics dd {
+  margin: 4px 0 0;
+  font: 600 clamp(20px, 2.4vw, 28px) var(--display);
+}
+
+.admin-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-list:empty, .admin-form-status:empty {
+  display: none;
+}
+
+.admin-record h3, .admin-record h4 {
+  margin: 0;
+  font: 600 20px var(--display);
+}
+
+.admin-record-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 8px 16px;
+  margin: 12px 0 0;
+}
+
+.admin-record dd {
+  margin-left: 0;
+}
+
+.admin-record > p {
+  white-space: pre-line;
+}
+
+.admin-dialog {
+  max-width: min(590px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+}
+
+.admin-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.admin .field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--management-control-border);
+  border-radius: 5px;
+  font: inherit;
+}
+
+.settings-fields {
+  margin-top: 18px;
+}
+
+.settings-channel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--management-border);
+  border-radius: 10px;
+  background: var(--management-surface);
+}
+
+.settings-channel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.settings-channel-state {
+  color: var(--management-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-fields .actions, #settings-retry {
+  margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .admin-account {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-form-fields {
+    grid-template-columns: 1fr;
+  }
+}
