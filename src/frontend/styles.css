@@ -622,19 +622,22 @@ p {
 }
 
 .home-attention {
+  display: grid;
+  place-items: center;
   min-height: clamp(440px, 43vw, 640px);
-  padding: clamp(48px, 5vw, 78px) 5% 220px;
+  padding: clamp(44px, 5vw, 78px) 5%;
   color: var(--color-graphite);
   background-color: var(--color-ivory);
   background-image: url("/assets/atencion-fondo.png");
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
+  text-align: center;
 }
 
 .home-attention-copy {
-  width: 100%;
-  margin-inline: auto;
+  width: min(100%, 900px);
+  margin: 0 auto;
 }
 
 .home-attention h2,
@@ -650,7 +653,8 @@ p {
 }
 
 .home-attention p {
-  width: min(68%, 740px);
+  width: min(100%, 740px);
+  margin-inline: auto;
   margin-top: 8px;
 }
 
@@ -1148,13 +1152,13 @@ body {
 @media (max-width: 600px) {
   .home-attention {
     min-height: 470px;
-    padding: 30px 6% 175px;
-    background-position: right center;
+    padding: 30px 6%;
+    background-position: center;
     background-size: auto 100%;
   }
 
   .home-attention-copy {
-    width: min(100%, 280px);
+    width: min(100%, 380px);
     padding: 14px 12px 16px;
     border-radius: 14px;
     background: rgb(247 243 236 / 92%);
