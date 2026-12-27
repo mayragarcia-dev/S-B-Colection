@@ -76,6 +76,13 @@
           <ul id="payments-list" class="admin-list"></ul>
         </section>
 
+        <section id="clientes" class="admin-section" data-view aria-labelledby="clients-title" hidden>
+          <h2 id="clients-title" tabindex="-1">Clientes</h2>
+          <p>Las cuentas registradas desde la web aparecen aquí. Selecciona un cliente al registrar un pedido para vincularlo a su cuenta.</p>
+          <p id="clients-empty">Todavía no hay clientes registrados.</p>
+          <ul id="clients-list" class="admin-list"></ul>
+        </section>
+
         <section id="usuarios" class="admin-section" data-view data-admin-only aria-labelledby="users-title" hidden>
           <div class="editor-heading">
             <h2 id="users-title" tabindex="-1">Usuarios</h2>
@@ -141,6 +148,9 @@
       <form id="order-form">
         <h2 id="order-form-title">Registrar pedido</h2>
         <fieldset class="admin-form-fields">
+          <label class="field field-wide" for="order-client">Cuenta de cliente
+            <select id="order-client" name="clientId"></select>
+          </label>
           <label class="field field-wide" for="order-customer">Cliente
             <input id="order-customer" name="customer" maxlength="120" required>
           </label>

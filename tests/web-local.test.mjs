@@ -99,6 +99,25 @@ test('rutas, sesión privada y persistencia del catálogo', {timeout: 18000}, as
     return response.json();
   };
   assert.equal((await panel(cookie)).user.role, 'admin');
+  const clientData = { name: 'Cliente de prueba', email: 'cliente@example.test', phone: '+51987654321', password: 'ClaveDePrueba123' };
+  assert.equal((await mutate('/api/client/register', 'POST', clientData)).status, 201);
+  assert.equal((await mutate('/api/client/register', 'POST', clientData)).status, 409);
+  const registered = (await panel(cookie)).clients.find(client => client.email === clientData.email);
+  assert.ok(registered);
+  assert.equal(registered.credential, undefined);
+  assert.equal((await mutate('/api/admin/orders', 'POST', {
+    clientId: registered.id, customer: 'Nombre distinto', description: 'Polo de prueba',
+    status: 'pendiente', dueDate: '', total: 30,
+  }, cookie)).status, 200);
+  const clientLogin = await mutate('/api/client/login', 'POST', { email: clientData.email, password: clientData.password });
+  assert.equal(clientLogin.status, 200);
+  const clientCookie = clientLogin.headers.get('set-cookie').split(';')[0];
+  const account = await (await fetch(url + '/api/client/account', { headers: { cookie: clientCookie } })).json();
+  assert.equal(account.client.id, registered.id);
+  assert.equal(account.orders.length, 1);
+  assert.equal(account.orders[0].description, 'Polo de prueba');
+  assert.equal((await fetch(url + '/api/admin/panel', { headers: { cookie: clientCookie } })).status, 401);
+  assert.equal((await fetch(url + '/api/client/account')).status, 401);
   const orderPayload = {
     customer: 'Cliente temporal',
     description: 'Basta de prueba',

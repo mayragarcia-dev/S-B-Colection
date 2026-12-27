@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta | S&amp;B Colection</title>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/editor.css">
+  <script type="module" src="/clientes.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a href="/" aria-label="S&B Colection, inicio"><img class="logo" src="/assets/logo.jpg" alt="S&B Colection"></a>
+    <nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/catalogo">Catálogo</a><a href="/contacto">Contacto</a></nav>
+  </header>
+  <main id="contenido" class="site-section editor" tabindex="-1">
+    <h1>Mi cuenta de cliente</h1>
+    <p>Registra tus datos para vincular tus pedidos y consultar su estado.</p>
+    <p id="client-status" role="status"></p>
+    <div id="client-access">
+      <form id="client-register" class="editor-panel login-panel">
+        <h2>Crear cuenta</h2>
+        <label class="field">Nombre completo<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label class="field">Correo electrónico<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="field">Teléfono con código de país<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+        <label class="field">Contraseña<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required></label>
+        <button class="action" type="submit">Crear cuenta</button>
+      </form>
+      <form id="client-login" class="editor-panel login-panel">
+        <h2>Iniciar sesión</h2>
+        <label class="field">Correo electrónico<input name="email" type="email" autocomplete="username" required></label>
+        <label class="field">Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="action" type="submit">Entrar</button>
+      </form>
+    </div>
+    <section id="client-account" hidden>
+      <h2 id="client-name"></h2>
+      <p id="client-contact"></p>
+      <button id="client-logout" class="action light" type="button">Cerrar sesión</button>
+      <h2>Mis pedidos</h2>
+      <ul id="client-orders" class="admin-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

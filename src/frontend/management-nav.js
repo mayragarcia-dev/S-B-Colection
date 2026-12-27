@@ -2,6 +2,7 @@ const sections = [
   { id: "dashboard", label: "Dashboard", roles: ["admin", "operador"] },
   { id: "catalogo", label: "Catálogo", roles: ["admin"] },
   { id: "pedidos", label: "Pedidos", roles: ["admin", "operador"] },
+  { id: "clientes", label: "Clientes", roles: ["admin", "operador"] },
   { id: "pagos", label: "Pagos", roles: ["admin", "operador"] },
   { id: "usuarios", label: "Usuarios", roles: ["admin"] },
   { id: "auditoria", label: "Auditoría", roles: ["admin"] },

@@ -125,6 +125,10 @@ function renderDashboard(paidByOrder) {
 }
 
 function renderRecords(paidByOrder) {
+  replaceList("clients-list", "clients-empty", panel.clients ?? [], client => record(client.name, [
+    ["Correo", client.email], ["Teléfono", client.phone],
+    ["Pedidos vinculados", panel.orders.filter(order => order.clientId === client.id).length],
+  ]));
   replaceList("orders-list", "orders-empty", newestFirst(panel.orders), order => {
     const paid = paidByOrder.get(order.id) ?? 0;
     const balance = orderBalance(order, paid);
@@ -331,6 +335,16 @@ function openForm(form, title, { id, revision } = {}) {
 
 function openOrder(order) {
   openForm(orderForm, order ? "Editar pedido" : "Registrar pedido", order);
+  const manual = textElement("option", "Sin cuenta registrada");
+  manual.value = "";
+  const options = (panel.clients ?? []).map(client => {
+    const option = textElement("option", `${client.name} · ${client.email}`);
+    option.value = client.id;
+    return option;
+  });
+  byId("order-client").replaceChildren(manual, ...options);
+  byId("order-client").value = order?.clientId ?? "";
+  byId("order-customer").readOnly = Boolean(byId("order-client").value);
   byId("order-customer").value = order?.customer ?? "";
   byId("order-description").value = order?.description ?? "";
   byId("order-status").value = order?.status ?? "pendiente";
@@ -338,6 +352,13 @@ function openOrder(order) {
   byId("order-total").value = order?.total ?? "";
   byId("order-dialog").showModal();
 }
+
+byId("order-client").addEventListener("change", () => {
+  const client = (panel?.clients ?? []).find(item => item.id === byId("order-client").value);
+  const name = byId("order-customer");
+  name.readOnly = Boolean(client);
+  if (client) name.value = client.name;
+});
 
 function openPayment() {
   openForm(paymentForm, "Registrar pago");
@@ -371,6 +392,7 @@ function orderPayload(form) {
   const total = byId("order-total");
   return {
     customer: values.get("customer").trim(),
+    clientId: values.get("clientId") ?? "",
     description: values.get("description").trim(),
     status: values.get("status"),
     dueDate: values.get("dueDate"),

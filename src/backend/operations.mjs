@@ -12,6 +12,7 @@ export function newOperations() {
   return {
     orders: [],
     payments: [],
+    clients: [],
     users: [{ id: PRIMARY_ID, username: PRIMARY_USERNAME, name: 'Administradora', role: 'admin', active: true, version: PRIMARY_ID }],
     audit: [],
   };
@@ -88,9 +89,12 @@ function orderChange(payload, state) {
     throw new RequestError(409, 'El pedido cambió. Cierra este formulario y vuelve a abrir el pedido antes de editarlo.');
   }
   if (!ORDER_STATES.has(payload.status)) throw new RequestError(400, 'Selecciona un estado de pedido válido.');
+  const clientId = payload.clientId ?? previous?.clientId ?? '';
+  const client = clientId ? existingRecord(state.clients ?? [], clientId, 'El cliente') : null;
   const order = {
     id: previous?.id ?? randomUUID(),
-    customer: text(payload.customer, 'el nombre del cliente', 120),
+    clientId,
+    customer: client ? client.name : text(payload.customer, 'el nombre del cliente', 120),
     description: text(payload.description, 'la descripción del pedido', 1200),
     status: payload.status,
     dueDate: date(payload.dueDate),
@@ -177,7 +181,30 @@ export function operationChange(kind, payload, state) {
   }
   if (kind === 'orders') return orderChange(payload, state);
   if (kind === 'payments') return paymentChange(payload, state);
+  if (kind === 'clients') return registerClient(payload, state);
   return userChange(payload, state);
+}
+
+async function registerClient(payload, state) {
+  const name = text(payload.name, 'el nombre completo', 120);
+  const email = text(payload.email, 'el correo', 254).toLowerCase();
+  const phone = text(payload.phone, 'el teléfono', 25);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new RequestError(400, 'Ingresa un correo válido.');
+  if (!/^\+?[0-9 ()-]{8,24}$/.test(phone) || phone.replace(/\D/g, '').length < 8) {
+    throw new RequestError(400, 'Ingresa un teléfono válido con al menos 8 dígitos.');
+  }
+  if (typeof payload.password !== 'string' || payload.password.length < 8 || payload.password.length > 256 || !payload.password.trim()) {
+    throw new RequestError(400, 'Usa una contraseña de 8 a 256 caracteres.');
+  }
+  if ((state.clients ?? []).some(client => client.email === email)) {
+    throw new RequestError(409, 'No se pudo registrar esta cuenta. Si ya tienes una, inicia sesión.');
+  }
+  const client = { id: randomUUID(), name, email, phone, credential: await createCredential(payload.password), createdAt: new Date().toISOString() };
+  return { state: { ...state, clients: [...(state.clients ?? []), client] }, action: 'cliente.registrado', target: client.id };
+}
+
+export function publicClient({ id, name, email, phone, createdAt }) {
+  return { id, name, email, phone, createdAt };
 }
 
 export function withAudit(state, actor, action, target) {

@@ -23,3 +23,13 @@ El editor abre una lista de prendas. Cada ficha ofrece **Editar** para cambiar d
 Los dos modelos iniciales conservan sus datos pendientes. Las imágenes de referencia se identifican como ilustrativas. Respalda la carpeta `data/local/` para conservar tus cambios entre equipos.
 
 El servidor escucha solo en la dirección de retorno local. Una futura publicación y un editor accesible desde Internet requieren una decisión sobre alojamiento, acceso administrativo y almacenamiento.
+
+## Cuentas de clientes
+
+Desde **Mi cuenta** (`/clientes`), el cliente registra nombre completo, correo, teléfono y contraseña. La contraseña se almacena mediante una función de derivación y no aparece en el panel.
+
+En **Admin → Clientes** aparecen el nombre, correo, teléfono y la cantidad de pedidos vinculados. Al registrar o editar un pedido, selecciona la cuenta en **Cuenta de cliente**. El nombre se toma de esa cuenta. Los pedidos antiguos sin cuenta siguen disponibles y se pueden vincular al editarlos.
+
+El cliente inicia sesión en **Mi cuenta** para consultar únicamente sus pedidos vinculados, estados, fechas y abonos. Las cuentas de clientes y las del personal son independientes.
+
+Esta versión local aún no verifica el correo ni ofrece recuperación de contraseña para clientes. Antes de publicar, se deben definir esos procesos y las medidas de protección de datos.

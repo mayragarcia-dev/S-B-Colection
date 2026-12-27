@@ -3,7 +3,8 @@ import { readFile, realpath } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEditorPassword, MAX_CATALOG_BYTES, openCatalog, PUBLIC_PATH } from './catalog.mjs';
-import { publicUser } from './operations.mjs';
+import { publicUser, publicClient } from './operations.mjs';
+import { clientSessions } from './client-sessions.mjs';
 import { RequestError } from './request-error.mjs';
 import { localSessions } from './sessions.mjs';
 
@@ -19,6 +20,7 @@ const PAGES = new Map([
   ['/preguntas-frecuentes', 'preguntas-frecuentes.html'],
   ['/editor', 'editor.html'],
   ['/admin', 'admin.html'],
+  ['/clientes', 'clientes.html'],
 ]);
 const MIME_TYPES = new Map([
   ['.html', 'text/html; charset=utf-8'],
@@ -100,7 +102,7 @@ function requireSameOrigin(request, host) {
   }
 }
 
-async function serveApi(request, response, path, host, catalog, sessions) {
+async function serveApi(request, response, path, host, catalog, sessions, clients) {
   switch (path) {
     case '/api/catalog':
       requireMethod(request, response, 'GET');
@@ -110,6 +112,42 @@ async function serveApi(request, response, path, host, catalog, sessions) {
       requireMethod(request, response, 'GET');
       const { whatsapp, instagram, tiktok } = catalog.read();
       json(response, 200, { whatsapp, instagram, tiktok });
+      return;
+    }
+    case '/api/client/register': {
+      requireMethod(request, response, 'POST');
+      requireSameOrigin(request, host);
+      clients.limit();
+      const payload = await jsonBody(request, 4096);
+      await catalog.updateOperation('clients', payload, () => ({ username: 'registro-cliente' }));
+      json(response, 201, { ok: true });
+      return;
+    }
+    case '/api/client/login': {
+      requireMethod(request, response, 'POST');
+      requireSameOrigin(request, host);
+      const client = await clients.login(request, response, await jsonBody(request, 4096));
+      json(response, 200, { ok: true, client });
+      return;
+    }
+    case '/api/client/logout':
+      requireMethod(request, response, 'POST');
+      requireSameOrigin(request, host);
+      await jsonBody(request, 4096);
+      clients.logout(request, response);
+      json(response, 200, { ok: true });
+      return;
+    case '/api/client/account': {
+      requireMethod(request, response, 'GET');
+      const client = clients.current(request);
+      if (!client) throw new RequestError(401, 'Inicia sesión como cliente.');
+      const { orders, payments } = catalog.readOperations();
+      const ownOrders = orders.filter(order => order.clientId === client.id).map(order => {
+        const paid = payments.filter(payment => payment.orderId === order.id)
+          .reduce((sum, payment) => sum + Math.round(payment.amount * 100), 0) / 100;
+        return { id: order.id, description: order.description, status: order.status, dueDate: order.dueDate, total: order.total, paid };
+      });
+      json(response, 200, { client: publicClient(client), orders: ownOrders });
       return;
     }
     case '/api/admin/status':
@@ -143,10 +181,10 @@ async function serveApi(request, response, path, host, catalog, sessions) {
     case '/api/admin/panel': {
       requireMethod(request, response, 'GET');
       const user = sessions.requireUser(request);
-      const { orders, payments, users, audit } = catalog.readOperations();
+      const { orders, payments, users, audit, clients = [] } = catalog.readOperations();
       const admin = user.role === 'admin';
       const records = orders.map(order => ({ ...order, revision: order.revision ?? order.createdAt }));
-      json(response, 200, { user: publicUser(user), orders: records, payments, users: admin ? users.map(publicUser) : [], audit: admin ? audit : [] });
+      json(response, 200, { user: publicUser(user), orders: records, payments, clients: clients.map(publicClient), users: admin ? users.map(publicUser) : [], audit: admin ? audit : [] });
       return;
     }
     case '/api/admin/orders':
@@ -211,6 +249,7 @@ async function run() {
   const data = resolve(process.env.SB_DATA_DIR || DATA);
   const catalog = await openCatalog(data);
   const sessions = await localSessions(await loadEditorPassword(data, process.env.SB_EDITOR_PASSWORD), catalog.readOperations);
+  const clients = clientSessions(catalog.readOperations);
 
   const server = createServer(async (request, response) => {
     response.setHeader('X-Content-Type-Options', 'nosniff');
@@ -220,7 +259,7 @@ async function run() {
       const host = validateHost(request, server.address().port);
       const path = request.url.split('?')[0];
       if (path.startsWith('/api/')) {
-        await serveApi(request, response, path, host, catalog, sessions);
+        await serveApi(request, response, path, host, catalog, sessions, clients);
       } else {
         await serveStatic(request, response, path);
       }
